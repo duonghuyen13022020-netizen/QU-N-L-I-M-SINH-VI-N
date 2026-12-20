@@ -5,18 +5,21 @@ import matplotlib.pyplot as plt
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN-")
 
  #1. Tạo frame
-data = {'Họ và tên': ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Lan', 'Minh', 'Nam', 'Phúc', 'Trang'],
-        'Điểm chuyên cần':,
-        'Điểm giữa kỳ':,
-        'Điểm cuối kỳ':}
+data = {
+    'Họ và tên': list(('An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Lan', 'Minh', 'Nam', 'Phúc', 'Trang')),
+    'Điểm chuyên cần': list((9, 8, 9, 7, 10, 6, 8, 9, 7, 10)),
+    'Điểm giữa kỳ': list((8, 7, 8.5, 6.5, 9, 5.5, 7.5, 8, 7, 9.5)),
+    'Điểm cuối kỳ': list((8.5, 7.5, 9, 7, 9.5, 6, 8, 8.5, 7.5, 9))
+}
 df = pd.DataFrame(data)
 
  #2. Tính điểm tổng kết
 df['Điểm tổng kết'] = (
     0.2 * df['Điểm chuyên cần']
     + 0.3 * df['Điểm giữa kỳ']
-    + 0.5 * df['Điểm cuối kỳ'])
-df['Điểm tổng kết'] = df['Điểm tổng kết']
+    + 0.5 * df['Điểm cuối kỳ']
+)
+df['Điểm tổng kết'] = df['Điểm tổng kết'].round(2)
 
  #3. Xếp loại
 def xep_loai(diem):
@@ -28,6 +31,7 @@ def xep_loai(diem):
         return "Trung bình"
     else:
         return "Yếu"
+
 df["xep_loai"] = df["Điểm tổng kết"].apply(xep_loai)
 
 # Hiển thị bảng điểm
@@ -47,7 +51,7 @@ st.write("4. Số sinh viên đạt (điểm >= 5):", so_sv_dat)
 chon_sv = st.selectbox("Chọn sinh viên:", df['Họ và tên'])
 st.write(df[df['Họ và tên'] == chon_sv])
 
-#5. Trực quan hóa
+ #5. Trực quan hóa
 fig, ax = plt.subplots(figsize=(8, 5))
 ax.barh(df["Họ và tên"], df["Điểm tổng kết"], color="cornflowerblue")
 ax.set_title("BIỂU ĐỒ ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
